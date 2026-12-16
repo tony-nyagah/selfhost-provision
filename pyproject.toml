@@ -4,5 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
     "ansible>=15.1.0",
+    "ansible-core>=2.22.1",
+]
+
+[dependency-groups]
+dev = [
     "ansible-lint>=26.11.1",
 ]

@@ -1,0 +1,17 @@
+---
+- name: Gather server information
+  hosts: oracle
+  gather_facts: true
+
+  tasks:
+    - name: Display server information
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_facts['hostname'] }}"
+          - "OS: {{ ansible_facts['distribution'] }}"
+          - "Version: {{ ansible_facts['distribution_version'] }}"
+          - "Architecture: {{ ansible_facts['architecture'] }}"
+          - "CPU cores: {{ ansible_facts['processor_vcpus'] }}"
+          - "Memory: {{ ansible_facts['memtotal_mb'] }} MB"
+          - "Kernel: {{ ansible_facts['kernel'] }}"
+          - "Python: {{ ansible_facts['python_version'] }}"
