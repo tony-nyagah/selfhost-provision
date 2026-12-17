@@ -1,0 +1,17 @@
+---
+common_packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - htop
+  - unzip
+  - jq
+  - tree
+  - ca-certificates
+  - bash-completion
+  - btop
+  - ncdu
+  - tmux
+
+common_apt_cache_valid_time: 3600

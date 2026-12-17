@@ -1,0 +1,11 @@
+---
+- name: Configure hostname
+  ansible.builtin.import_tasks: hostname.yml
+  tags:
+    - hostname
+
+- name: Configure packages
+  ansible.builtin.import_tasks: packages.yml
+  tags:
+    - packages
+    
