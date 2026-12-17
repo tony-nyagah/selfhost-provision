@@ -16,7 +16,7 @@ This is the idempotent replacement for the one-shot shell bootstrap I used to ru
 .
 ├── ansible.cfg
 ├── inventories/
-│   └── hosts.yml
+│   └── hosts.yml.example
 ├── playbooks/
 │   ├── bootstrap.yml
 │   └── facts.yml
@@ -40,6 +40,13 @@ This is the idempotent replacement for the one-shot shell bootstrap I used to ru
 The playbook uses `apt`, so it targets Debian/Ubuntu — any VPS or a homelab box.
 
 ## Usage
+
+Copy the example inventory and point it at your host:
+
+```bash
+cp inventories/hosts.yml.example inventories/hosts.yml
+# then edit ansible_host and ansible_user
+```
 
 The Makefile runs everything through `uv run --env-file .env`, so create a `.env` file first (empty is fine if you have no secrets):
 

@@ -1,0 +1,15 @@
+# Copy this file to hosts.yml and edit the values:
+#   cp inventories/hosts.yml.example inventories/hosts.yml
+#
+# - The group name (`oracle`) is what the playbooks target. If you rename it,
+#   update `hosts:` in playbooks/bootstrap.yml and playbooks/facts.yml to match.
+# - `ansible_host` is the IP or reachable hostname (e.g. a Tailscale IP).
+# - `ansible_user` must be a sudo-capable SSH user.
+
+all:
+  children:
+    oracle:
+      hosts:
+        my-server:
+          ansible_host: 10.0.0.10
+          ansible_user: ubuntu
