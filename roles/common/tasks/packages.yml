@@ -1,11 +1,17 @@
 ---
-- name: Update APT package cache
+- name: Update package cache (Debian/Ubuntu)
   ansible.builtin.apt:
     update_cache: true
-    cache_valid_time: "{{ common_apt_cache_valid_time }}"
+    cache_valid_time: "{{ common_cache_valid_time }}"
+  when: ansible_os_family == "Debian"
+
+- name: Update package cache (Fedora/RHEL)
+  ansible.builtin.dnf:
+    update_cache: true
+  when: ansible_os_family == "RedHat"
 
 - name: Install essential packages
-  ansible.builtin.apt:
+  ansible.builtin.package:
     name: "{{ common_packages }}"
     state: present
     

@@ -1,4 +1,5 @@
 ---
+# Baseline packages. Ubuntu-flavored: on RHEL, `vim` is `vim-enhanced`.
 common_packages:
   - curl
   - wget
@@ -14,4 +15,4 @@ common_packages:
   - ncdu
   - tmux
 
-common_apt_cache_valid_time: 3600
+common_cache_valid_time: 3600

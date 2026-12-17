@@ -1,14 +1,14 @@
 # selfhost-provision
 
-Ansible automation for provisioning an Ubuntu server for self-hosting. Idempotent server bootstrap, heading toward K3s and Terraform.
+Ansible automation for provisioning a self-hosted Linux server. Idempotent bootstrap, heading toward K3s and Terraform.
 
-This is the idempotent replacement for the one-shot shell bootstrap I used to run — see [`vps-selfhost-template`](https://github.com/tony-nyagah/vps-selfhost-template) for the app/deploy side of the same stack.
+This replaces the one-shot shell bootstrap I used to run by hand. The app/deploy side of the same stack lives in [`vps-selfhost-template`](https://github.com/tony-nyagah/vps-selfhost-template).
 
 ## What it does
 
 - Installs a baseline package set (`roles/common/defaults/main.yml`)
-- Sets the hostname and pins it against cloud-init so it sticks after reboot (`roles/common/tasks/hostname.yml`)
-- Updates the APT cache and installs packages idempotently (`roles/common/tasks/packages.yml`)
+- Sets the hostname and pins it against cloud-init so it survives a reboot (`roles/common/tasks/hostname.yml`)
+- Updates the package cache and installs packages idempotently, on Debian/Ubuntu or Fedora/RHEL (`roles/common/tasks/packages.yml`)
 
 ## Layout
 
@@ -35,9 +35,9 @@ This is the idempotent replacement for the one-shot shell bootstrap I used to ru
 ## Requirements
 
 - Python 3.14+ and [`uv`](https://github.com/astral-sh/uv)
-- A Debian/Ubuntu host you can SSH into as a sudo-capable user
+- A Linux server you can SSH into as a sudo-capable user
 
-The playbook uses `apt`, so it targets Debian/Ubuntu — any VPS or a homelab box.
+Works on Debian/Ubuntu and Fedora/RHEL, on any VPS or a homelab box. The package list is what I run on Ubuntu, so if a name differs on your distro (`vim-enhanced` on RHEL, for one), tweak it in `roles/common/defaults/main.yml`.
 
 ## Usage
 
